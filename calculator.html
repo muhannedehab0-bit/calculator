@@ -1,0 +1,57 @@
+#!/bin/bash
+
+clear
+
+while true
+do
+echo "1 Add"
+echo "2 Subtract"
+echo "3 Multiply"
+echo "4 Divide"
+echo "5 Power"
+echo "6 Modulus"
+echo "7 Exit"
+
+read -p "Choice: " c
+
+if [ "$c" = "7" ]; then
+exit
+fi
+
+read -p "First number: " a
+read -p "Second number: " b
+
+if [ "$c" = "1" ]; then
+r=$((a+b))
+echo $r
+
+elif [ "$c" = "2" ]; then
+r=$((a-b))
+echo $r
+
+elif [ "$c" = "3" ]; then
+r=$((a*b))
+echo $r
+
+elif [ "$c" = "4" ]; then
+if [ "$b" = "0" ]; then
+echo error
+else
+r=$((a/b))
+echo $r
+fi
+
+elif [ "$c" = "5" ]; then
+r=$((a**b))
+echo $r
+
+elif [ "$c" = "6" ]; then
+r=$((a%b))
+echo $r
+
+else
+echo invalid
+fi
+
+echo
+done
